@@ -75,6 +75,8 @@ public class Game
         for (int i = 0; i < Monsters.Length; i++)
         {
             Monster monster = Monsters[i];
+            if (!monster.IsAlive)
+            continue;
             if (!IsNextToPlayer(monster))
                 continue;
 
@@ -99,7 +101,7 @@ public class Game
     {
         for (int i = 0; i < Monsters.Length; i++)
         {
-            Monster monster = Monsters[i];
+            Monster monster = Monsters[i]; 
             if (monster.IsAlive && monster.X == x && monster.Y == y)
                 return monster;
         }

@@ -27,12 +27,15 @@ public class Shop
     {
         Item item = Get(number - 1);
         if (item == null)
-            return "У торговца нет товара с номером " + number + ".";
+        return "У торговца нет товара с номером " + number + ".";
 
-        if (!player.SpendGold(item.Price))
-            return "Не хватает золота: нужно " + item.Price + ", у вас " + player.Gold + ".";
+if (player.Bag.IsFull)
+    return "В сумке нет места.";
 
-        player.Bag.Add(item);
-        return "Вы купили: " + item.Name + " за " + item.Price + " зол.";
+if (!player.SpendGold(item.Price))
+    return "Не хватает золота: нужно " + item.Price + ", у вас " + player.Gold + ".";
+
+player.Bag.Add(item);
+return "Вы купили: " + item.Name + " за " + item.Price + " зол.";
     }
 }
